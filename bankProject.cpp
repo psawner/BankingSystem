@@ -11,24 +11,28 @@ class User{
     string userName;
     string password;
     int AccountNo;
+    int pin;
     float balance;
     vector<float> history;
 
     User(){
         userName = "";
         password = "";
+        pin = 0;
     }
 };
 
 
 class Bank{
     private:
+    string adminId = "admin437";
     string adminName = "bank_admin";
     string adminPasskey = hashPassword("admin@123");
 
-    public:
-    unordered_map<int,User> accountLogs;
-    unordered_map<string,int> users;
+    
+    unordered_map<int,User> accountLogs;        // Storing info of users
+    unordered_map<string,int> users;           // Login
+    unordered_map<int,bool> loggedInUsers;    // session of users
     
     int idStart = 1;
     string toLowerCase(string s){
@@ -45,11 +49,13 @@ class Bank{
         }
         return to_string(hash);
     }
-
-    void accountCreation(string x,string y){
+    
+    public:
+    void accountCreation(string x,string y,int userPin){
         User new_user;
         new_user.userName = x;
         new_user.password = hashPassword(y);
+        new_user.pin = userPin;
 
         if(users.find(toLowerCase(x))==users.end()){
             int uniqueId = idStart++;
@@ -65,9 +71,11 @@ class Bank{
             cout<<"User exists"<<endl;
         }
     }
-
+    
+    string loggedInAdmin = "xyz";
     bool adminLogin(string name,string passkey){
         if(toLowerCase(adminName) == toLowerCase(name) && adminPasskey == hashPassword(passkey)){
+            loggedInAdmin = "admin437";
             cout<<"Login successfully "<<name<<endl;
             return true;
         }else{
@@ -76,33 +84,54 @@ class Bank{
         }
     }
 
-    void viewAllUsers() {
-        for(auto &pair : accountLogs){
-            User &u = pair.second;
-            cout << "BankId: " << u.bankId 
-                << " Name: " << u.userName 
-                << " AccountNo: " << u.AccountNo 
-                << " Balance: " << u.balance << endl;
+    bool adminLogout(){
+        if(loggedInAdmin=="xyz"){
+            cout<<"Admin is not logged in"<<endl;
+        }else{
+            loggedInAdmin = "xyz";
+            cout<<"Admin logged out successfully "<<endl;
         }
     }
 
-    void deleteUser(int id) {
-        if(accountLogs.find(id) != accountLogs.end()){
-            string name = accountLogs[id].userName;
-            accountLogs.erase(id);
-            users.erase(toLowerCase(name));
-            cout << "User " << name << " deleted successfully." << endl;
-        } else {
-            cout << "User does not exist." << endl;
+    void viewAllUsers(string adminid) {
+        if(loggedInAdmin == adminId){
+            for(auto &pair : accountLogs){
+                User &u = pair.second;
+                cout<<"BankId: " << u.bankId<<endl; 
+                cout<<"Name: " << u.userName<<endl; 
+                cout<<"AccountNo: " << u.AccountNo<<endl; 
+                cout<<"Balance: " << u.balance<< endl;
+                cout<<endl;
+            }
+        }else{
+            cout<<"Admin is not logged in"<<endl;
         }
     }
 
-    void checkUserBalance(int id) {
-        if(accountLogs.find(id) != accountLogs.end()){
-            User &u = accountLogs[id];
-            cout << "User: " << u.userName << " | Balance: " << u.balance << endl;
+    void deleteUser(string adminid, int id) {
+        if(loggedInAdmin == adminId){
+            if(accountLogs.find(id) != accountLogs.end()){
+                string name = accountLogs[id].userName;
+                accountLogs.erase(id);
+                users.erase(toLowerCase(name));
+                cout << "User " << name << " has been deleted successfully." << endl;
+            } else {
+                cout << "User does not exist." << endl;
+            }
+        }else{
+            cout<<"Admin is not logged in"<<endl;
+        }
+    }
+    
+    void totalAmmount(string adminid){
+        if(loggedInAdmin == adminId){
+            float amount = 0.00;
+            for(auto &itr : accountLogs){
+                amount+=itr.second.balance;
+            }
+            cout<<"Total_bank_amount: "<<amount<<" Rs"<<endl;
         } else {
-            cout << "User does not exist." << endl;
+            cout<<" Admin is not logged in"<<endl;
         }
     }
 
@@ -113,6 +142,7 @@ class Bank{
             User existUser = accountLogs[userId];
 
             if(existUser.password == hashPassword(passkey)){
+                loggedInUsers[userId] = true;
                 cout<<"Login successfully "<<existUser.userName<<endl;
                 return true;
             }else{
@@ -124,77 +154,122 @@ class Bank{
         return false;
     }
 
-    void depoistAmount(int id,float amount){
-        if(accountLogs.find(id)!=accountLogs.end()){
-            accountLogs[id].balance = accountLogs[id].balance + amount;
-            accountLogs[id].history.push_back(amount);
-            cout<<accountLogs[id].AccountNo<<" has credited "<<amount<<endl;
+    void logout(int id){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
         }else{
-            cout<<"Account doesnt exist"<<endl;
+            loggedInUsers.erase(id);
+            cout<<accountLogs[id].userName<<" logged out successfully"<<endl;
         }
     }
 
-    void withdrawAmount(int id, float amount){
-        if(accountLogs.find(id)!=accountLogs.end()){
-            if(accountLogs[id].balance < amount){
-                cout<<"your account has insufficient balance"<<endl;
+    void changePin(int id, int oldPin, int newPin){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
+        }else{
+            if(accountLogs[id].pin == oldPin){
+                accountLogs[id].pin = newPin;
+                cout<<"PIN changed successfully"<<endl;
+            }else{
+                cout<<"Incorrect pin"<<endl;
             }
-            else{
-                accountLogs[id].balance = accountLogs[id].balance - amount;
+        }
+    }
+
+    void depoistAmount(int id,int userPin,float amount){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
+        }else{
+            if(accountLogs[id].pin == userPin){
+                accountLogs[id].balance = accountLogs[id].balance + amount;
                 accountLogs[id].history.push_back(amount);
-                cout<<accountLogs[id].AccountNo<<" has debited "<<amount<<endl;
+                cout<<accountLogs[id].AccountNo<<" has credited "<<amount<<" Rs"<<endl;
             }
-        }else{
-            cout<<"Account doesnt exist"<<endl;
+            else{
+                cout<<"Incorrect pin"<<endl;
+            }
         }
     }
 
-    void transferAmount(int id1,int toId2,float amount){
-        if(accountLogs.find(id1)!=accountLogs.end()){
-            if(accountLogs[id1].balance < amount){
-                cout<<"your account has insufficient balance"<<endl;
+    void withdrawAmount(int id, int userPin, float amount){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
+        }else{
+            if(accountLogs[id].pin == userPin){
+                if(accountLogs[id].balance < amount){
+                    cout<<"your account has insufficient balance"<<endl;
+                }
+                else{
+                    accountLogs[id].balance = accountLogs[id].balance - amount;
+                    accountLogs[id].history.push_back(amount);
+                    cout<<accountLogs[id].AccountNo<<" has debited "<<amount<<" Rs"<<endl;
+                }
             }
             else{
-                accountLogs[id1].balance = accountLogs[id1].balance - amount;
-                accountLogs[id1].history.push_back(amount);
+                cout<<"Incorrect pin"<<endl;
             }
+        }
+    }
 
-            if(accountLogs.find(toId2)!=accountLogs.end()){
-                accountLogs[toId2].balance = accountLogs[toId2].balance + amount;
-                accountLogs[toId2].history.push_back(amount);
-            }
-
-            cout<<accountLogs[id1].AccountNo<<" has transfered amount to "<<accountLogs[toId2].AccountNo<<"successfully"<<endl;
-
+    void transferAmount(int id,int userPin,int Account_No, float amount){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
         }else{
-            cout<<"Account doesnt exist"<<endl;
+            if(accountLogs[id].pin == userPin){
+                if(accountLogs[id].balance < amount){
+                    cout<<"your account has insufficient balance"<<endl;
+                }
+                else{
+                    accountLogs[id].balance = accountLogs[id].balance - amount;
+                    accountLogs[id].history.push_back(amount);
+                }
+                
+                int recieverId = -1;
+                for(auto &itr : accountLogs){
+                    if(itr.second.AccountNo == Account_No){
+                        recieverId = itr.second.bankId;
+                    }
+                }
+
+                accountLogs[recieverId].balance = accountLogs[recieverId].balance + amount;
+                accountLogs[recieverId].history.push_back(amount);
+                cout<<accountLogs[id].AccountNo<<" has transfered "<<amount<<" Rs to "<<Account_No<<"successfully"<<endl;
+            }
+            else{
+                cout<<"Incorrect pin"<<endl;
+            }
         }
     }
 
     void displayUserInfo(int id){
-        if(accountLogs.find(id)!=accountLogs.end()){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
+        }else{
             cout<<"BankId: "<<accountLogs[id].bankId<<endl;
             cout<<"UserName: "<<accountLogs[id].userName<<endl;
             cout<<"Account_No: "<<accountLogs[id].AccountNo<<endl;
             cout<<"Password: "<<accountLogs[id].password<<endl;
             cout<<endl;
-        }else{
-            cout<<"user doesnt exist"<<endl;
         }
     }
 
-    void displayBalance(int id){
-        if(accountLogs.find(id)!=accountLogs.end()){
-            cout<<"UserName: "<<accountLogs[id].userName<<endl;
-            cout<<"Account_No: "<<accountLogs[id].AccountNo<<endl;
-            cout<<"Balance: "<<accountLogs[id].balance<<endl;
-            cout<<"Transcation Logs: ";
-            for(int i=max(0,(int)accountLogs[id].history.size()-5);i<accountLogs[id].history.size();i++){
-                cout<<accountLogs[id].history[i]<<" ";
-            }cout<<endl;
-            cout<<endl;
+    void displayBalance(int id,int userPin){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
         }else{
-            cout<<"user doesnt exist"<<endl;
+            if(accountLogs[id].pin == userPin){
+                cout<<"UserName: "<<accountLogs[id].userName<<endl;
+                cout<<"Account_No: "<<accountLogs[id].AccountNo<<endl;
+                cout<<"Balance: "<<accountLogs[id].balance<<"Rs"<<endl;
+                cout<<"Transcation Logs: ";
+                for(int i=max(0,(int)accountLogs[id].history.size()-5);i<accountLogs[id].history.size();i++){
+                    cout<<accountLogs[id].history[i]<<" ";
+                }cout<<endl;
+                cout<<endl;
+            }
+            else{
+                cout<<"Incorrect pin"<<endl;
+            }
         }
     }
 
@@ -202,10 +277,11 @@ class Bank{
         ofstream file("banks.txt");
         for(auto ele: accountLogs){
             User obj = ele.second;
-            file<<"bookId: "<<obj.bankId<<endl;
-            file<<"title: "<<obj.userName<<endl;
-            file<<"author: "<<obj.AccountNo<<endl;
-            file<<"available: "<<obj.balance<<endl;
+            file<<"bankId: "<<obj.bankId<<endl;
+            file<<"userName: "<<obj.userName<<endl;
+            file<<"AccountNo: "<<obj.AccountNo<<endl;
+            file<<"Balance: "<<obj.balance<<" Rs"<<endl;
+            file<<"History: ";
             for(int k=0;k<obj.history.size();k++){
                 file<<obj.history[k]<<" ";
             }file<<endl;
@@ -228,14 +304,29 @@ class Bank{
 };
 int main(){
     Bank bank;
-    bank.accountCreation("Rahul","rahul@123");
-    bank.accountCreation("Ram","ram@123");
-    //bank.displayUserInfo(1);
-    // bank.displayUserInfo(2);
-    if(bank.login("Rahul","rahul@123")){
-        bank.displayUserInfo(1);
-    }
-    if(bank.login("Ram","ram@123")){
-        bank.displayUserInfo(2);
-    }
+    bank.accountCreation("Rahul","rahul@123",123);
+    bank.accountCreation("Ram","ram@123",2003);
+
+    bank.login("rahul","rahul@123");
+
+    bank.depoistAmount(1,123,2345);
+
+    bank.withdrawAmount(1,123,120);
+
+    bank.displayBalance(1,123);
+    
+    bank.login("ram","ram@123");
+    bank.depoistAmount(2,2003,9000);
+
+    bank.adminLogin("bank_admin","admin@123");
+    bank.totalAmmount("admin437");
+    bank.viewAllUsers("admin437");
+
+    bank.deleteUser("admin437",1);
+
+    bank.viewAllUsers("admin437");
+
+    bank.adminLogout();
+    bank.logout(2);
+    
 }
