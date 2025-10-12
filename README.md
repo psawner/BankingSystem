@@ -1,4 +1,4 @@
-## Banking System
+# Banking System
 
 This is a console-based Banking Management System built in C++.
 It allows users to create accounts, log in, deposit, withdraw, transfer funds, and view transaction history.
