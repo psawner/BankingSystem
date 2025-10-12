@@ -1,0 +1,12 @@
+bankId: 2
+userName: Ram
+AccountNo: 1000000002
+Balance: 9000 Rs
+History: 9000 
+
+bankId: 1
+userName: Rahul
+AccountNo: 1000000001
+Balance: 2225 Rs
+History: 2345 120 
+

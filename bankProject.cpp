@@ -97,11 +97,24 @@ class Bank{
         if(loggedInAdmin == adminId){
             for(auto &pair : accountLogs){
                 User &u = pair.second;
-                cout<<"BankId: " << u.bankId<<endl; 
-                cout<<"Name: " << u.userName<<endl; 
                 cout<<"AccountNo: " << u.AccountNo<<endl; 
                 cout<<"Balance: " << u.balance<< endl;
                 cout<<endl;
+            }
+        }else{
+            cout<<"Admin is not logged in"<<endl;
+        }
+    }
+
+    void searchAccount(string adminid,int id){
+        if(loggedInAdmin == adminId){
+            if(accountLogs.find(id) != accountLogs.end()){
+                cout<<"BankId: " << accountLogs[id].bankId<< endl;
+                cout<<"Balance: " << accountLogs[id].userName<< endl;
+                cout<<"AccountNo: " << accountLogs[id].AccountNo<<endl; 
+                cout<<endl;
+            } else {
+                cout << "User does not exist." << endl;
             }
         }else{
             cout<<"Admin is not logged in"<<endl;
@@ -253,7 +266,7 @@ class Bank{
         }
     }
 
-    void displayBalance(int id,int userPin){
+    void checkBalance(int id,int userPin){
         if(!loggedInUsers[id]){
             cout<<"User is not logged in"<<endl;
         }else{
@@ -261,15 +274,21 @@ class Bank{
                 cout<<"UserName: "<<accountLogs[id].userName<<endl;
                 cout<<"Account_No: "<<accountLogs[id].AccountNo<<endl;
                 cout<<"Balance: "<<accountLogs[id].balance<<"Rs"<<endl;
-                cout<<"Transcation Logs: ";
-                for(int i=max(0,(int)accountLogs[id].history.size()-5);i<accountLogs[id].history.size();i++){
-                    cout<<accountLogs[id].history[i]<<" ";
-                }cout<<endl;
-                cout<<endl;
             }
             else{
                 cout<<"Incorrect pin"<<endl;
             }
+        }
+    }
+
+    void transactionHistory(int id){
+        if(!loggedInUsers[id]){
+            cout<<"User is not logged in"<<endl;
+        }else{
+            cout<<"Transcation Logs: ";
+            for(int i=max(0,(int)accountLogs[id].history.size()-5);i<accountLogs[id].history.size();i++){
+                cout<<accountLogs[id].history[i]<<" ";
+            }cout<<endl;
         }
     }
 
@@ -313,7 +332,7 @@ int main(){
 
     bank.withdrawAmount(1,123,120);
 
-    bank.displayBalance(1,123);
+    bank.checkBalance(1,123);
     
     bank.login("ram","ram@123");
     bank.depoistAmount(2,2003,9000);
@@ -322,11 +341,12 @@ int main(){
     bank.totalAmmount("admin437");
     bank.viewAllUsers("admin437");
 
+    bank.saveData();
+
     bank.deleteUser("admin437",1);
 
     bank.viewAllUsers("admin437");
 
     bank.adminLogout();
-    bank.logout(2);
-    
+    bank.logout(2); 
 }
