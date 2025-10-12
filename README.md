@@ -51,17 +51,16 @@ Banking system/
 
 ## Classes Overview
 * User
-
-Attribute	                Description
-
-int bankId                A Unique id to every user
-string name	              Name of the user
-string password           password saves in encrypted way 
-int AccountNo	          Unique account number
-float balance	          Current account balance
-int pin	                  4-digit security PIN
-vector<float> history     Stores transaction history
-
+   
+| Attribute	         |         Description     |
+|--------------------|-------------------------|
+| `int bankId`         |       `A Unique id to every user`     |
+| `string name`	       |       `Name of the user`              | 
+| `string password`      |     password saves in encrypted way    | 
+| `int AccountNo`	       |   Unique account number                |
+| `float balance`	       |   Current account balance              | 
+| `int pin`	             |     4-digit security PIN               |  
+| `vector<float> history`|     `Stores transaction history`       |   
 
 ## BankSystem
 
