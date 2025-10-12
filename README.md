@@ -64,24 +64,23 @@ Banking system/
 
 ## BankSystem
 
-Function	                               Description
-
-accountCreation()	                   Registers a new user
-login()/logout	                       Authenticates a user
-changePin()                            Security
-adminLogin()/adminLogout()             Authenticates a admin (one admin)
-depositAmount()	                       Deposits money into the account
-withdrawAmount()	                   Withdraws money
-transferAmount()	                   Transfers money between accounts
-checkBalance()	                       Displays balance
-displayUserInfo()                      See own info of a user
-viewHistory()	                       Shows transaction history
-totalAmmount()                         Total amount in the bank (admin only)
-viewAllUsers()                         View all users (admin only)
-deleteUser()	                       Deletes user account (admin only)
-searchAccount()                        Search specific account (admin only)
-saveData()                             store data persistently
-loadData()                             load data
+| Function	                      |                                  Description |
+|---------------------------------|----------------------------------------------|
+|`accountCreation()`	            |       `Registers a new user`                  |
+|`login()/logout`	                |       `Authenticates a user`                  |       
+|`changePin()`                    |       `Security`                              |     
+|`adminLogin()/adminLogout()`     |       `Authenticates a admin (one admin)`     | 
+|`depositAmount()`	              |       `Deposits money into the account`       | 
+|`withdrawAmount()`	              |       `Withdraws money`                       | 
+|`transferAmount()`	              |       `Transfers money between accounts`      | 
+|`checkBalance()`	                |       `Displays balance`                      |   
+|`displayUserInfo()`              |       `See own info of a user`                | 
+|`viewHistory()`	                |       `Shows transaction history`             |   
+|`totalAmmount()`                 |       `Total amount in the bank (admin only)` | 
+|`viewAllUsers()`                 |       `View all users (admin only)`           | 
+|`searchAccount()`                |       `Search specific account (admin only)`  | 
+|`saveData()`                     |       `store data persistently`               | 
+|`loadData()`                     |       `load data`                             | 
 
 
 ## How to Run
@@ -92,11 +91,11 @@ loadData()                             load data
 - Compile the program:
   g++ bankProject.cpp -o bank
 
-Run the executable:
+- Run the executable:
 ./bankProject
 
 ## Data Storage
-All user information (account number, balance, history, etc.) is stored in banks.txt.
+-All user information (account number, balance, history, etc.) is stored in banks.txt.
 
 ## License
 - This project is open-source and free to use for learning or development purposes.
