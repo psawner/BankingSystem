@@ -32,21 +32,21 @@ Banking system/
 
 ## Core Concepts Used
 
-* Object-Oriented Programming (OOP):
+1. Object-Oriented Programming (OOP):
 - Classes and Objects
 - Encapsulation
 - Function Overloading
 
-* STL Containers:
+2. STL Containers:
 - vector<float> for transaction history
 - unordered_map<int,User> for storing user accounts        
 - unordered_map<string,int> for login an account        
 - unordered_map<int,bool> session of loggedin users;    
 
-* File Handling:
+3. File Handling:
 - stores data persistently
 
-* Modular Design:
+4. Modular Design:
 - Separate functions for each operation
 
 ## Classes Overview
@@ -54,33 +54,33 @@ Banking system/
    
 | Attribute	         |         Description     |
 |--------------------|-------------------------|
-| `int bankId`         |       `A Unique id to every user`     |
-| `string name`	       |       `Name of the user`              | 
+| `int bankId`         |       A Unique id to every user     |
+| `string name`	       |       Name of the user              | 
 | `string password`      |     password saves in encrypted way    | 
 | `int AccountNo`	       |   Unique account number                |
 | `float balance`	       |   Current account balance              | 
 | `int pin`	             |     4-digit security PIN               |  
-| `vector<float> history`|     `Stores transaction history`       |   
+| `vector<float> history`|     Stores transaction history       |   
 
 ## BankSystem
 
 | Function	                      |                                  Description |
 |---------------------------------|----------------------------------------------|
-|`accountCreation()`	            |       `Registers a new user`                  |
-|`login()/logout`	                |       `Authenticates a user`                  |       
-|`changePin()`                    |       `Security`                              |     
-|`adminLogin()/adminLogout()`     |       `Authenticates a admin (one admin)`     | 
-|`depositAmount()`	              |       `Deposits money into the account`       | 
-|`withdrawAmount()`	              |       `Withdraws money`                       | 
-|`transferAmount()`	              |       `Transfers money between accounts`      | 
-|`checkBalance()`	                |       `Displays balance`                      |   
-|`displayUserInfo()`              |       `See own info of a user`                | 
-|`viewHistory()`	                |       `Shows transaction history`             |   
-|`totalAmmount()`                 |       `Total amount in the bank (admin only)` | 
-|`viewAllUsers()`                 |       `View all users (admin only)`           | 
-|`searchAccount()`                |       `Search specific account (admin only)`  | 
-|`saveData()`                     |       `store data persistently`               | 
-|`loadData()`                     |       `load data`                             | 
+|`accountCreation()`	            |       Registers a new user                  |
+|`login()/logout`	                |       Authenticates a user                  |       
+|`changePin()`                    |       Security                              |     
+|`adminLogin()/adminLogout()`     |       Authenticates a admin (one admin)     | 
+|`depositAmount()`	              |       Deposits money into the account       | 
+|`withdrawAmount()`	              |       Withdraws money                       | 
+|`transferAmount()`	              |       Transfers money between accounts      | 
+|`checkBalance()`	                |       Displays balance                      |   
+|`displayUserInfo()`              |       See own info of a user                | 
+|`viewHistory()`	                |       Shows transaction history             |   
+|`totalAmmount()`                 |       Total amount in the bank (admin only) | 
+|`viewAllUsers()`                 |       View all users (admin only)           | 
+|`searchAccount()`                |       Search specific account (admin only)  | 
+|`saveData()`                     |       store data persistently               | 
+|`loadData()`                     |       load data                             | 
 
 
 ## How to Run
@@ -92,10 +92,10 @@ Banking system/
   g++ bankProject.cpp -o bank
 
 - Run the executable:
-./bankProject
+  ./bankProject
 
 ## Data Storage
--All user information (account number, balance, history, etc.) is stored in banks.txt.
+- All user information (account number, balance, history, etc.) is stored in banks.txt.
 
 ## License
 - This project is open-source and free to use for learning or development purposes.
