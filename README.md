@@ -23,12 +23,13 @@ The system also includes an admin section for managing users and viewing account
 - Total amount in the bank : Display total money in the bank
 
 ## Project Structure
+```bash
 Banking system/
 │
 ├── bankProject.cpp        # Main source code (contains all logic)
 ├── data.txt        # Stores account and transaction data
 └── README.md       # Project documentation
-
+```
 
 ## Core Concepts Used
 
